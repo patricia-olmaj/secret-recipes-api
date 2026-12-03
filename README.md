@@ -1,11 +1,80 @@
-# Autenticación
+# Secret Recipes API
 
-Registro (/api/v1/auth/register)
-Un nuevo usuario se da de alta con un nombre de usuario y contraseña (cifrar).
+API REST... 
+## Tecnologías utilizadas
 
-Login (/api/v1/auth/login): El usuario se identifica y el sistema devuelve un token.
+* **Lenguaje:** Java 25
+* **Framework:** Spring Boot 4.0.8
+* **Seguridad:** Spring Security + JWT
+* **Base de datos:** PostgreSQL 
+* **Herramientas:** Maven, Lombok, MapStruct, Docker, Docker compose, JUnit 5, Mockito, Jakarta Validation, JWT
 
-Filtro de seguridad: Cada vez que el usuario quiera hacer algo con sus recetas, tendrá que presentar ese token en la cabecera de la petición.
+## Requisitos previos
+
+* Docker instalado y en ejecución.
+
+## Instalación y ejecución en local
+
+**Clonar el repositorio:**
+   ```
+  git clone [https://github.com/patricia-olmaj/secret-recipes-api.git](https://github.com/patricia-olmaj/secret-recipes-api.git)
+cd secret-recipes-api
+   ```
+## Configurar las variables de entorno
+Crea un archivo .env en la raíz del proyecto junto al docker-compose.yaml con las siguientes variables:
+```
+    DB_HOST=
+    DB_PORT=
+    DB_NAME=
+    DB_USERNAME=
+    DB_PASSWORD=
+    JWT_SECRET_KEY=
+    JWT_EXPIRATION=
+```
+   # Arrancar Dockerfile
+    ```
+    docker compose up --build -d
+    ```
+    # Revisar logs de springboot 
+    ```
+    docker compose logs -f app
+
+    ```
+
+## Detener los servicios 
+```
+docker compose down
+```
+## Borrar los datos almacenados en la base de datos
+```
+docker compose down -v
+```
+# Endpoints principales
+
+Todas las rutas tienen como prefijo `/api/v1`
+Filtro de seguridad: Cada vez que el usuario quiera hacer algo con sus recetas, tendrá que presentar el token JWT en la cabecera `Authorization: Bearer <token>`.
+
+## Autenticación (`/api/v1/auth`)
+
+| Método | Ruta | Descripción | Autenticación | Código éxito |
+| :--- | :--- | :--- | :---: | :---: |
+| `POST` | `/api/v1/auth/register` | Registra un nuevo usuario y devuelve su token JWT | No | `200 OK` |
+| `POST` | `/api/v1/auth/login` | Autentica al usuario y devuelve su token JWT | No | `200 OK` |
+
+## Recetas (`/api/v1`)
+
+Todas las operaciones de recetas están vinculadas al usuario autenticado (`@AuthenticationPrincipal`).
+
+| Método | Ruta | Descripción | Autenticación | Código éxito |
+| :--- | :--- | :--- | :---: | :---: |
+| `GET` | `/api/v1/me/recipes` | Obtiene todas las recetas del usuario autenticado | Sí (Bearer) | `200 OK` |
+| `GET` | `/api/v1/me/recipes/{id}` | Obtiene el detalle de una receta propia por su ID | Sí (Bearer) | `200 OK` |
+| `POST` | `/api/v1/recipes` | Crea una nueva receta asociada al usuario | Sí (Bearer) | `201 Created` |
+| `PATCH` | `/api/v1/recipes/{id}` | Actualiza parcialmente una receta existente del usuario | Sí (Bearer) | `200 OK` |
+| `DELETE` | `/api/v1/recipes/{id}` | Elimina una receta existente del usuario | Sí (Bearer) | `204 No Content` |
+
+
+
 
 # CRUD
 Cada receta pertenece a cada usuario y puede gestionar sus recetas: 
@@ -19,16 +88,21 @@ Actualizar: Modificar los ingredientes de una receta.
 Borrar: Eliminar una receta.
 
 
-# Arrancar Dockerfile
-```
-docker compose up --build -d
-```
-# Revisar logs de springboot 
-```
-docker compose logs -f app
-```
+## Manejo de errores
+La API utiliza un `GlobalExceptionHandler` centralizado que devuelve respuestas estructuradas:
 
-Register:
+```json
+{
+  "code": "RECIPE_NOT_FOUND",
+  "error": "Not Found",
+  "message": "No se ha encontrado la receta solicitada",
+  "timestamp": "2026-12-03T15:30:00Z",
+  "status": 404
+}
+```
+# Ejemplos de uso
+
+## Register:
 ```
 curl -X POST http://localhost:8080/api/v1/auth/register   -H "Content-Type: application/json"   -d '{
     "username": "patricia23",
@@ -38,7 +112,11 @@ curl -X POST http://localhost:8080/api/v1/auth/register   -H "Content-Type: appl
     "country": "Spain"
   }'
 ```
-Login:
+Ejemplo de respuesta: 
+<img width="572" height="33" alt="image" src="https://github.com/user-attachments/assets/2ccdef8c-7aa4-4009-b9ea-3a2df7a5f007" />
+
+
+## Login:
 ```
 curl -i -X POST http://localhost:8080/api/v1/auth/login \
   -H "Content-Type: application/json" \
@@ -47,7 +125,10 @@ curl -i -X POST http://localhost:8080/api/v1/auth/login \
     "password": "prueba123"
   }'
 ```
-CREATE RECIPE:
+Ejemplo de respuesta: 
+<img width="1092" height="174" alt="image" src="https://github.com/user-attachments/assets/7e5538fc-ac84-4211-a8cd-560ca4226fc0" />
+
+## CREATE RECIPE:
 ```
 curl -i -X POST http://localhost:8080/api/v1/recipes \
   -H "Content-Type: application/json" \
@@ -59,9 +140,50 @@ curl -i -X POST http://localhost:8080/api/v1/recipes \
     "instructions": "Mezclar todos los ingredientes y cocinar en una sarten antiadherente."
   }'
 ```
+Ejemplo de respuesta:
+<img width="1358" height="169" alt="image" src="https://github.com/user-attachments/assets/903784eb-589b-421f-b332-1b3423a3b3db" />
 
-GET RECIPE:
+
+## GET RECIPE:
 ```
 curl -i -X GET http://localhost:8080/api/v1/me/recipes/1 \
   -H "Authorization: Bearer AQUI_TOKEN"
 ```
+Ejemplo de respuesta:
+<img width="1354" height="170" alt="image" src="https://github.com/user-attachments/assets/d45475c0-c53a-48f9-bbb9-b166de975970" />
+
+## GET ALL RECIPES:
+```
+curl -i -X GET http://localhost:8080/api/v1/me/recipes \
+  -H "Authorization: Bearer AQUI_TOKEN"
+```
+Ejemplo de respuesta:
+<img width="1893" height="179" alt="image" src="https://github.com/user-attachments/assets/18b7365c-759e-40c4-8365-fb8725f6ce5f" />
+
+## UPDATE RECIPE:
+```
+curl -i -X PATCH http://localhost:8080/api/v1/recipes/1 \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer AQUI_TOKEN" \
+  -d '{
+    "name": "Tortitas de avena y cacao",
+    "ingredients": "Avena, platano, huevo, canela, cacao puro"
+  }'
+```
+Ejemplo de respuesta:
+<img width="1488" height="170" alt="image" src="https://github.com/user-attachments/assets/82b37870-6115-46d3-9496-4925fa5a41e2" />
+
+## DELETE RECIPE: 
+```
+curl -i -X DELETE http://localhost:8080/api/v1/recipes/1 \
+  -H "Authorization: Bearer AQUI_TOKEN"
+```
+Ejemplo de respuesta:
+<img width="484" height="121" alt="image" src="https://github.com/user-attachments/assets/e9614f9d-ff19-47c7-b18a-352bc0cbdecc" />
+
+
+
+
+  
+
+
