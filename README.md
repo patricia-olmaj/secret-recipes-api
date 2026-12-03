@@ -88,7 +88,7 @@ La API utiliza un `GlobalExceptionHandler` centralizado que devuelve respuestas 
 {
   "code": "RECIPE_NOT_FOUND",
   "error": "Not Found",
-  "message": "No se ha encontrado la receta solicitada",
+  "message": "Receta no encontrada",
   "timestamp": "2026-12-03T15:30:00Z",
   "status": 404
 }
