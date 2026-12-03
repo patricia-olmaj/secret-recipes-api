@@ -9,7 +9,7 @@ Secret Recipes API sirve como recetario personal, permite a cada usuario guardar
 - **Gestión CRUD completa:** Crear recetas  (`POST`), consultar individualmente o el listado completo de las recetas propias del usuario  (`GET`), actualizar las recetas  (`PATCH`) y eliminarlas (`DELETE`).
 - **Validación y manejo centralizado de errores:** Validación de datos de entrada con Jakarta Validation e intercepción global de excepciones mediante `GlobalExceptionHandler` para devolver respuestas HTTP estandarizadas.
 - **Despliegue contenerizado:** Entorno listo para levantar la aplicación Spring Boot junto con PostgreSQL 16 mediante Docker y Docker Compose.
-- 
+  
 ## Tecnologías utilizadas
 
 * **Lenguaje:** Java 25
