@@ -94,7 +94,7 @@ La API utiliza un `GlobalExceptionHandler` centralizado que devuelve respuestas 
 ```
 # Ejemplos de uso
 
-## Register:
+## REGISTER:
 ```
 curl -X POST http://localhost:8080/api/v1/auth/register   -H "Content-Type: application/json"   -d '{
     "username": "patricia23",
@@ -108,7 +108,7 @@ Ejemplo de respuesta:
 <img width="572" height="33" alt="image" src="https://github.com/user-attachments/assets/2ccdef8c-7aa4-4009-b9ea-3a2df7a5f007" />
 
 
-## Login:
+## LOGIN:
 ```
 curl -i -X POST http://localhost:8080/api/v1/auth/login \
   -H "Content-Type: application/json" \
