@@ -1,7 +1,15 @@
 package com.patricia.secretrecipes.exception;
 
 public class RecipeNotFoundException extends RuntimeException {
-    public RecipeNotFoundException(String message) {
+
+    private String code;
+
+    public RecipeNotFoundException(String code, String message) {
         super(message);
+        this.code = code;
+    }
+
+    public String getCode(){
+        return code;
     }
 }
