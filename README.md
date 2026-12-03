@@ -32,11 +32,11 @@ Crea un archivo .env en la raíz del proyecto junto al docker-compose.yaml con l
     JWT_SECRET_KEY=
     JWT_EXPIRATION=
 ```
-   ## Arrancar Dockerfile
+## Arrancar Dockerfile
     ```
     docker compose up --build -d
     ```
-   ## Revisar logs de springboot 
+## Revisar logs de springboot 
     ```
     docker compose logs -f app
 
@@ -54,7 +54,7 @@ Crea un archivo .env en la raíz del proyecto junto al docker-compose.yaml con l
    docker compose down -v
    ```
 
-# Endpoints principales
+## Endpoints principales
 
 Todas las rutas tienen como prefijo `/api/v1`
 
@@ -93,9 +93,9 @@ La API utiliza un `GlobalExceptionHandler` centralizado que devuelve respuestas 
   "status": 404
 }
 ```
-# Ejemplos de uso
+## Ejemplos de uso
 
-## REGISTER:
+### REGISTER:
 ```
 curl -X POST http://localhost:8080/api/v1/auth/register   -H "Content-Type: application/json"   -d '{
     "username": "patricia23",
@@ -106,10 +106,11 @@ curl -X POST http://localhost:8080/api/v1/auth/register   -H "Content-Type: appl
   }'
 ```
 Ejemplo de respuesta: 
+
 <img width="572" height="33" alt="image" src="https://github.com/user-attachments/assets/2ccdef8c-7aa4-4009-b9ea-3a2df7a5f007" />
 
 
-## LOGIN:
+### LOGIN:
 ```
 curl -i -X POST http://localhost:8080/api/v1/auth/login \
   -H "Content-Type: application/json" \
@@ -121,7 +122,7 @@ curl -i -X POST http://localhost:8080/api/v1/auth/login \
 Ejemplo de respuesta: 
 <img width="1092" height="174" alt="image" src="https://github.com/user-attachments/assets/7e5538fc-ac84-4211-a8cd-560ca4226fc0" />
 
-## CREATE RECIPE:
+### CREATE RECIPE:
 ```
 curl -i -X POST http://localhost:8080/api/v1/recipes \
   -H "Content-Type: application/json" \
@@ -138,7 +139,7 @@ Ejemplo de respuesta:
 <img width="1358" height="169" alt="image" src="https://github.com/user-attachments/assets/903784eb-589b-421f-b332-1b3423a3b3db" />
 
 
-## GET RECIPE:
+### GET RECIPE:
 ```
 curl -i -X GET http://localhost:8080/api/v1/me/recipes/1 \
   -H "Authorization: Bearer AQUI_TOKEN"
@@ -147,7 +148,7 @@ Ejemplo de respuesta:
 
 <img width="1354" height="170" alt="image" src="https://github.com/user-attachments/assets/d45475c0-c53a-48f9-bbb9-b166de975970" />
 
-## GET ALL RECIPES:
+### GET ALL RECIPES:
 ```
 curl -i -X GET http://localhost:8080/api/v1/me/recipes \
   -H "Authorization: Bearer AQUI_TOKEN"
@@ -170,7 +171,7 @@ Ejemplo de respuesta:
 
 <img width="1488" height="170" alt="image" src="https://github.com/user-attachments/assets/82b37870-6115-46d3-9496-4925fa5a41e2" />
 
-## DELETE RECIPE: 
+### DELETE RECIPE: 
 ```
 curl -i -X DELETE http://localhost:8080/api/v1/recipes/1 \
   -H "Authorization: Bearer AQUI_TOKEN"
