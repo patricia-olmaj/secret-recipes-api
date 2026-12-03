@@ -2,6 +2,14 @@
 
 Secret Recipes API sirve como recetario personal, permite a cada usuario guardar, organizar y gestionar sus propias recetas de cocina de forma segura sin que otros usuarios puedan verlas ni modificarlas.
 
+## Características principales
+
+- **Autenticación y seguridad (JWT):** Registro e inicio de sesión de usuarios mediante tokens JWT, stateless y con contraseñas cifradas.
+- **Privacidad y aislamiento por usuario:** Cada receta queda vinculada de forma estricta a su creador (`@AuthenticationPrincipal`). Los usuarios no pueden consultar, modificar ni eliminar recetas que no le pertenecen.
+- **Gestión CRUD completa:** Crear recetas  (`POST`), consultar individualmente o el listado completo de las recetas propias del usuario  (`GET`), actualizar las recetas  (`PATCH`) y eliminarlas (`DELETE`).
+- **Validación y manejo centralizado de errores:** Validación de datos de entrada con Jakarta Validation e intercepción global de excepciones mediante `GlobalExceptionHandler` para devolver respuestas HTTP estandarizadas.
+- **Despliegue contenerizado:** Entorno listo para levantar la aplicación Spring Boot junto con PostgreSQL 16 mediante Docker y Docker Compose.
+- 
 ## Tecnologías utilizadas
 
 * **Lenguaje:** Java 25
@@ -24,7 +32,6 @@ cd secret-recipes-api
 ## Configurar las variables de entorno
 Crea un archivo .env en la raíz del proyecto junto al docker-compose.yaml con las siguientes variables:
 ```
-    DB_HOST=
     DB_PORT=
     DB_NAME=
     DB_USERNAME=
