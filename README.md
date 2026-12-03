@@ -1,6 +1,7 @@
 # Secret Recipes API
 
-API REST... 
+Secret Recipes API sirve como recetario personal, permite a cada usuario guardar, organizar y gestionar sus propias recetas de cocina de forma segura sin que otros usuarios puedan verlas ni modificarlas.
+
 ## Tecnologías utilizadas
 
 * **Lenguaje:** Java 25
