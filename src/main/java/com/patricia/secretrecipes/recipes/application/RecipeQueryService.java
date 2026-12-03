@@ -1,8 +1,9 @@
 package com.patricia.secretrecipes.recipes.application;
 
 import com.patricia.secretrecipes.auth.persistence.UserEntity;
+import com.patricia.secretrecipes.exception.ErrorCodes;
 import com.patricia.secretrecipes.recipes.api.dto.RecipeResponse;
-import com.patricia.secretrecipes.recipes.exception.RecipeNotFoundException;
+import com.patricia.secretrecipes.exception.RecipeNotFoundException;
 import com.patricia.secretrecipes.recipes.persistence.RecipeEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -21,7 +22,7 @@ public class RecipeQueryService {
     public RecipeResponse findRecipeById (Integer recipeId, UserDetails currentUser){
         UserEntity user = (UserEntity) currentUser;
         RecipeEntity recipe = recipeRepository.findByIdAndUserId(recipeId,user.getId())
-                .orElseThrow(() -> new RecipeNotFoundException("Receta no encontrada"));
+                .orElseThrow(() -> new RecipeNotFoundException(ErrorCodes.RECIPE_NOT_FOUND, "Receta no encontrada"));
         return recipeMapper.toResponse(recipe);
     }
 

@@ -1,10 +1,11 @@
 package com.patricia.secretrecipes.recipes.application;
 
 import com.patricia.secretrecipes.auth.persistence.UserEntity;
+import com.patricia.secretrecipes.exception.ErrorCodes;
 import com.patricia.secretrecipes.recipes.api.dto.CreateRecipeRequest;
 import com.patricia.secretrecipes.recipes.api.dto.RecipeResponse;
 import com.patricia.secretrecipes.recipes.api.dto.UpdateRecipeRequest;
-import com.patricia.secretrecipes.recipes.exception.RecipeNotFoundException;
+import com.patricia.secretrecipes.exception.RecipeNotFoundException;
 import com.patricia.secretrecipes.recipes.persistence.RecipeEntity;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -29,7 +30,7 @@ public class RecipeCommandService {
     public RecipeResponse update (Integer recipeId, UpdateRecipeRequest request, UserDetails currentUser){
         UserEntity user = (UserEntity) currentUser;
         RecipeEntity recipeEntity = recipeRepository.findByIdAndUserId(recipeId,user.getId())
-                .orElseThrow(() -> new RecipeNotFoundException("Receta no encontrada"));
+                .orElseThrow(() -> new RecipeNotFoundException(ErrorCodes.RECIPE_NOT_FOUND, "Receta no encontrada"));
         recipeMapper.update(request,recipeEntity);
         RecipeEntity savedRecipe = recipeRepository.save(recipeEntity);
         return recipeMapper.toResponse(savedRecipe);
@@ -38,7 +39,7 @@ public class RecipeCommandService {
     public void delete (Integer recipeId, UserDetails currentUser){
         UserEntity user = (UserEntity) currentUser;
         if(!recipeRepository.existsByIdAndUserId(recipeId,user.getId())){
-            throw new RecipeNotFoundException("Receta no encontrada");
+            throw new RecipeNotFoundException(ErrorCodes.RECIPE_NOT_FOUND, "Receta no encontrada");
         }
         recipeRepository.deleteById(recipeId);
     }
