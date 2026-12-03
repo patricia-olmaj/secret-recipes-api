@@ -32,11 +32,11 @@ Crea un archivo .env en la raíz del proyecto junto al docker-compose.yaml con l
     JWT_SECRET_KEY=
     JWT_EXPIRATION=
 ```
-   # Arrancar Dockerfile
+   ## Arrancar Dockerfile
     ```
     docker compose up --build -d
     ```
-    # Revisar logs de springboot 
+   ## Revisar logs de springboot 
     ```
     docker compose logs -f app
 
@@ -80,13 +80,13 @@ Todas las operaciones de recetas están vinculadas al usuario autenticado (`@Aut
 # CRUD
 Cada receta pertenece a cada usuario y puede gestionar sus recetas: 
 
-Crear: Guardar una receta con su título, categoría (ej. Cenas, Postres), ingredientes y pasos de preparación.
+**Crear:** Guardar una receta con su título, categoría (ej. Cenas, Postres), ingredientes y pasos de preparación.
 
-Listar: Ver únicamente la lista de recetas que le pertenecen a ese usuario .
+**Listar:** Ver únicamente la lista de recetas que le pertenecen a ese usuario .
 
-Actualizar: Modificar los ingredientes de una receta.
+**Actualizar:** Modificar los ingredientes de una receta.
 
-Borrar: Eliminar una receta.
+**Borrar:** Eliminar una receta.
 
 
 ## Manejo de errores
