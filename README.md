@@ -57,6 +57,7 @@ Crea un archivo .env en la raíz del proyecto junto al docker-compose.yaml con l
 # Endpoints principales
 
 Todas las rutas tienen como prefijo `/api/v1`
+
 Filtro de seguridad: Cada vez que el usuario quiera hacer algo con sus recetas, tendrá que presentar el token JWT en la cabecera `Authorization: Bearer <token>`.
 
 ## Autenticación (`/api/v1/auth`)
@@ -133,6 +134,7 @@ curl -i -X POST http://localhost:8080/api/v1/recipes \
   }'
 ```
 Ejemplo de respuesta:
+
 <img width="1358" height="169" alt="image" src="https://github.com/user-attachments/assets/903784eb-589b-421f-b332-1b3423a3b3db" />
 
 
@@ -142,6 +144,7 @@ curl -i -X GET http://localhost:8080/api/v1/me/recipes/1 \
   -H "Authorization: Bearer AQUI_TOKEN"
 ```
 Ejemplo de respuesta:
+
 <img width="1354" height="170" alt="image" src="https://github.com/user-attachments/assets/d45475c0-c53a-48f9-bbb9-b166de975970" />
 
 ## GET ALL RECIPES:
@@ -150,6 +153,7 @@ curl -i -X GET http://localhost:8080/api/v1/me/recipes \
   -H "Authorization: Bearer AQUI_TOKEN"
 ```
 Ejemplo de respuesta:
+
 <img width="1893" height="179" alt="image" src="https://github.com/user-attachments/assets/18b7365c-759e-40c4-8365-fb8725f6ce5f" />
 
 ## UPDATE RECIPE:
@@ -163,6 +167,7 @@ curl -i -X PATCH http://localhost:8080/api/v1/recipes/1 \
   }'
 ```
 Ejemplo de respuesta:
+
 <img width="1488" height="170" alt="image" src="https://github.com/user-attachments/assets/82b37870-6115-46d3-9496-4925fa5a41e2" />
 
 ## DELETE RECIPE: 
@@ -171,6 +176,7 @@ curl -i -X DELETE http://localhost:8080/api/v1/recipes/1 \
   -H "Authorization: Bearer AQUI_TOKEN"
 ```
 Ejemplo de respuesta:
+
 <img width="484" height="121" alt="image" src="https://github.com/user-attachments/assets/e9614f9d-ff19-47c7-b18a-352bc0cbdecc" />
 
 
