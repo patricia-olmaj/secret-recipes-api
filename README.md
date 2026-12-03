@@ -64,7 +64,8 @@ Filtro de seguridad: Cada vez que el usuario quiera hacer algo con sus recetas, 
 
 ## Recetas (`/api/v1`)
 
-Todas las operaciones de recetas están vinculadas al usuario autenticado (`@AuthenticationPrincipal`).
+Cada receta pertenece a cada usuario y puede gestionar sus recetas.
+
 
 | Método | Ruta | Descripción | Autenticación | Código éxito |
 | :--- | :--- | :--- | :---: | :---: |
@@ -73,20 +74,6 @@ Todas las operaciones de recetas están vinculadas al usuario autenticado (`@Aut
 | `POST` | `/api/v1/recipes` | Crea una nueva receta asociada al usuario | Sí (Bearer) | `201 Created` |
 | `PATCH` | `/api/v1/recipes/{id}` | Actualiza parcialmente una receta existente del usuario | Sí (Bearer) | `200 OK` |
 | `DELETE` | `/api/v1/recipes/{id}` | Elimina una receta existente del usuario | Sí (Bearer) | `204 No Content` |
-
-
-
-
-# CRUD
-Cada receta pertenece a cada usuario y puede gestionar sus recetas: 
-
-**Crear:** Guardar una receta con su título, categoría (ej. Cenas, Postres), ingredientes y pasos de preparación.
-
-**Listar:** Ver únicamente la lista de recetas que le pertenecen a ese usuario .
-
-**Actualizar:** Modificar los ingredientes de una receta.
-
-**Borrar:** Eliminar una receta.
 
 
 ## Manejo de errores
