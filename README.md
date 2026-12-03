@@ -43,13 +43,17 @@ Crea un archivo .env en la raíz del proyecto junto al docker-compose.yaml con l
     ```
 
 ## Detener los servicios 
-```
-docker compose down
-```
+
+   ```
+   docker compose down
+   ```
+
 ## Borrar los datos almacenados en la base de datos
-```
-docker compose down -v
-```
+
+   ```
+   docker compose down -v
+   ```
+
 # Endpoints principales
 
 Todas las rutas tienen como prefijo `/api/v1`
