@@ -39,14 +39,15 @@ Crea un archivo .env en la raíz del proyecto junto al docker-compose.yaml con l
     JWT_SECRET_KEY=
     JWT_EXPIRATION=
 ```
+
 ## Arrancar Dockerfile
     ```
     docker compose up --build -d
     ```
+    
 ## Revisar logs de springboot 
     ```
     docker compose logs -f app
-
     ```
 
 ## Detener los servicios 
